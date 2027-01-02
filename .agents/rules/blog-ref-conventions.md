@@ -1,6 +1,6 @@
 ---
-trigger: always_on
-description: 블로그 포스트 refctl 인용(ref) 규칙 — 번호·위치·출처 선택·URL
+trigger: model_decision
+description: 블로그 포스트(`source/_posts/`)에서 refctl 인용(ref)을 추가·수정·검증할 때 적용하는 규칙 — 번호·위치·출처 선택·URL
 ---
 
 # 블로그 refctl 인용(ref) 규칙
@@ -20,9 +20,9 @@ refctl markup `$\_[$[$\_{N}$](url)$\_]$`, 복수는 `$\_[$[$\_{a}$](u1)$\_,$[$\_
 
 **출처 선택**
 - `pdftotext`는 PDF 링크를 버린다 → pypdf `/Annots`로 oreil.ly 링크와 anchor를 뽑아 최종 URL로 풀고 전부 대조. 책의 Wikipedia·forum·GitHub issue 링크도 "가벼운 것"으로 빼지 말고 모두 넣는다.
-- 책이 링크를 안 걸었어도 같은 문장의 다른 도구에 ref가 있으면 나머지(InfiniBand counter, `monitored_barrier`, `nvidia_peermem`, Quantum-2)도 붙인다.
-- ref 문서의 절 제목·내용이 본문 용어와 정확히 맞아야 한다 — "RDMA Counters" 절은 InfiniBand counter의 ref가 아니다 (→ NCCL Networking Troubleshooting의 InfiniBand "Port error counters"). 붙이기 전에 페이지를 받아 해당 용어가 실제로 있는지 확인.
-- 사용자 본인 경험 링크(vLLM Discussion #11353, Issue #27249)는 Introduction에 refctl이 아닌 inline 링크로.
+- 책이 링크를 안 걸었어도 같은 문장의 다른 도구에 ref가 있으면 나머지 주요 도구·용어에도 내용이 실제로 맞는 공식 문서를 붙인다.
+- ref 문서의 절 제목·내용이 본문 용어와 정확히 맞아야 한다 — 붙이기 전에 페이지를 받아 해당 용어가 실제로 있는지 확인 (예: RDMA counter 절 ≠ InfiniBand port error counter).
+- 사용자 본인 경험 링크(GitHub issue·discussion 등)는 Introduction에 refctl이 아닌 inline 링크로.
 
 **URL**: 항상 redirect 끝의 최종 URL (`curl -sL -w '%{url_effective}'`). 404면 현재 위치를 찾아 교체. 예외: 버전별 archive로 redirect되는 문서(DOCA SNAP 등)는 항상 최신판을 가리키는 진입 URL(`docs.nvidia.com/doca/sdk/doca-snap-services/index.html`)을 쓴다.
 

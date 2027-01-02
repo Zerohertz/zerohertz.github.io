@@ -1,6 +1,6 @@
 # AGENTS.md
 
-This file provides guidance to Codex (claude.ai/code) when working with code in this repository.
+This file provides guidance to AI coding agents when working with code in this repository.
 
 ## Project Overview
 
@@ -59,6 +59,8 @@ The blog includes custom Python utilities in `source/python/` for content manage
 
 ```
 blog/
+├── .agents/rules/       # Agent writing, ref, and repo rules
+├── scripts/             # Hexo custom scripts (e.g., seo-description.js)
 ├── source/              # Source content
 │   ├── _posts/         # Blog posts (Markdown files)
 │   ├── _data/          # Theme customization files
@@ -66,11 +68,11 @@ blog/
 │   ├── python/         # Custom Python utilities
 │   ├── props/          # Static assets (favicon, profile, etc.)
 │   └── scripts/        # Shell scripts
-├── themes/next/        # NexT theme (submodule)
-├── k8s/               # Kubernetes deployment manifests
-├── _config.yml        # Main Hexo configuration
-├── _config.next.yml   # NexT theme configuration
-└── package.json       # Dependencies
+├── themes/next/         # NexT theme (submodule)
+├── k8s/                 # Kubernetes deployment manifests
+├── _config.yml          # Main Hexo configuration
+├── _config.next.yml     # NexT theme configuration
+└── package.json         # Dependencies
 ```
 
 ### Content Organization
@@ -109,14 +111,14 @@ The blog uses extensive NexT theme customization:
 
 - Use front matter with title, date, categories, and tags
 - Images should be placed in dedicated directories under `source/images/`
-- Reference management can be handled via the `refctl.py` utility
+- Reference management can be handled via `source/python/refctl.py` (validate with `python3 source/python/refctl.py val <slug>`)
 - URL aliases are configured in `_config.yml` under the `alias` section
 
 ### Deployment
 
 - Automatic deployment to GitHub Pages via `.github/workflows/deploy.yaml`
 - Triggered on pushes to `main` branch
-- Uses Node.js 20, builds with `npm run build`, and deploys to GitHub Pages
+- Uses Node.js 26 (via `.nvmrc`), restores git commit mtime for sitemap `lastmod`, builds with `npm run build`, and deploys to GitHub Pages
 
 ## Important Notes
 

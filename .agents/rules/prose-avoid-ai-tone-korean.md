@@ -1,6 +1,6 @@
 ---
-trigger: always_on
-description: 블로그 한국어 본문 AI 말투 금지 및 기존 문체 준수 규칙
+trigger: model_decision
+description: 블로그 포스트(`source/_posts/`) 한국어 본문 작성·수정 시 적용하는 AI 말투 금지 및 기존 문체 준수 규칙
 ---
 
 # 한국어 AI 말투 금지

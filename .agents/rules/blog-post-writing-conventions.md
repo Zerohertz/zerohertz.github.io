@@ -1,6 +1,6 @@
 ---
-trigger: always_on
-description: 블로그 포스트 형식 규칙 — 이미지·SVG·인용 블록·표기·원문 충실도
+trigger: model_decision
+description: 블로그 포스트(`source/_posts/`) 작성·수정·리뷰 시 적용하는 형식 규칙 — 이미지·SVG·코드 블록·인용 블록·표기·원문 충실도
 ---
 
 # 블로그 포스트 형식 규칙

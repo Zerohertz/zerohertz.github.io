@@ -1,6 +1,6 @@
 ---
-trigger: always_on
-description: 블로그 포스트 본문에서 짧은 단문을 독립 문장으로 두지 않는 규칙
+trigger: model_decision
+description: 블로그 포스트(`source/_posts/`) 본문 작성·수정 시 짧은 단문(예고문·꼬리 단서)을 독립 문장으로 두지 않는 규칙
 ---
 
 # 짧은 단문 금지
